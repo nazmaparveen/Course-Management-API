@@ -1,0 +1,70 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id       Int     @id @default(autoincrement())
+  email    String  @unique
+  username String  @unique
+  password String
+  createdAt DateTime @default(now())
+}
+
+model Recommendation {
+  id          Int       @id @default(autoincrement())
+  topic       String
+  skill_level String
+  created_by  String?
+  updated_by  String?
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+  deleted_at  DateTime?
+}
+
+
+
+model Course {
+  id                  Int      @id @default(autoincrement())
+  uniqueId            String   @unique
+  courseName          String
+  courseCode          String
+  universityCode      String
+  universityName      String
+  departmentSchool    String
+  disciplineMajor     String
+  courseLevel         String
+  overviewDescription String   @db.Text
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+
+
+
+model Stock {
+  stock_id       Int       @id @default(autoincrement())
+  symbol         String
+  quantity       Float     @default(0.0)
+  purchase_price Float?
+  is_active      Boolean   @default(true)
+  is_deleted     Boolean   @default(false)
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @updatedAt
+  created_by     Int?
+  updated_by     Int?
+}
+
+
